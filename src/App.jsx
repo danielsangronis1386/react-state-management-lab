@@ -87,10 +87,35 @@ const [zombieFighters, setZombieFighters] = useState ([
     agility: 6,
     img: 'https://pages.git.generalassemb.ly/modular-curriculum-all-courses/react-state-management-lab/assets/e41f26.png',
   },
-])
-console.log ('Team:', team)
-console.log('Money:', money)
-console.log('Fighters:', zombieFighters)
+]);
+
+const handleAddFighter = (fighter) => {
+  if (money < fighter.price) {
+    console.log("Not enough money");
+    return;
+  }
+
+  setTeam([...team, fighter]);
+
+  const updatedFighters = zombieFighters.filter((f) => f.id !== fighter.id);
+  setZombieFighters(updatedFighters);
+
+  setMoney(money - fighter.price);
+};
+
+console.log ('Team:', team);
+console.log('Money:', money);
+console.log('Fighters:', zombieFighters);
+const totalStrength = team.reduce((acc, fighter) => acc + fighter.strength, 0);
+const totalAgility = team.reduce((acc, fighter) => acc + fighter.agility, 0);
+
+const handleRemoveFighters = (fighter) => {
+  const updateTeam = team.filter((f) => f.id !== fighter.id);
+  setTeam(updateTeam);
+  setZombieFighters ([...zombieFighters, fighter]);
+  setMoney(money + fighter)
+}
+
   return (
     <div>
       <h1>Zombie Fighters</h1>
@@ -103,11 +128,33 @@ console.log('Fighters:', zombieFighters)
             <p>Price: ${fighter.price}</p>
             <p>Strength: ${fighter.strength}</p>
             <p>Agility: ${fighter.agility}</p>
-            <button>Add</button>
+            <button onClick={() => handleAddFighter(fighter)}>Add</button>
 
           </li>
         ))}
       </ul>
+      <h2>Your Team</h2>
+{team.length === 0 ? (
+  <p>Pick some team members!</p>
+) : (
+  <div>
+    <ul>
+      {team.map((fighter) => (
+        <li key={fighter.id}>
+          <img src={fighter.img} alt={fighter.name} />
+          <h3>{fighter.name}</h3>
+          <p>Price: ${fighter.price}</p>
+          <p>Strength: {fighter.strength}</p>
+          <p>Agility: {fighter.agility}</p>
+          <button onClick={() => handleRemoveFighters(fighter)}>Remove</button>
+        </li>
+      ))}
+    </ul>
+    <p>Total Strength: {totalStrength}</p>
+    <p>Total Agility: {totalAgility}</p>
+  </div>
+)}
+
       </div>
     
   );
