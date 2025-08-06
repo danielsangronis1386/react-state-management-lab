@@ -1,5 +1,7 @@
 // src/App.jsx
 import { useState } from "react";
+import './App.css';
+ 
 
 const App = () => {
 const [team, setTeam] = useState ([]);
@@ -96,7 +98,13 @@ console.log('Fighters:', zombieFighters)
       <ul>
         {zombieFighters.map((fighter) => (
           <li li key={fighter.id}>
-            
+            <img src={fighter.img} alt={fighter.name}/>
+            <h3>{fighter.name}</h3>
+            <p>Price: ${fighter.price}</p>
+            <p>Strength: ${fighter.strength}</p>
+            <p>Agility: ${fighter.agility}</p>
+            <button>Add</button>
+
           </li>
         ))}
       </ul>
